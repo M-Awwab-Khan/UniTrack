@@ -35,7 +35,9 @@ export const notificationsRouter = router({
             columns: { id: true },
         });
 
-        return { count: unread.length };
+        const latestUnreadId = unread[0]!.id;
+
+        return { count: unread.length, latestUnreadId };
     }),
 
     // Mark single notification as read

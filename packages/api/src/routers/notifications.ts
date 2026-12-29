@@ -35,7 +35,7 @@ export const notificationsRouter = router({
             columns: { id: true },
         });
 
-        const latestUnreadId = unread[0]!.id;
+        const latestUnreadId = unread[0]?.id ?? null;
 
         return { count: unread.length, latestUnreadId };
     }),
